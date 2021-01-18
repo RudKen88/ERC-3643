@@ -21,10 +21,10 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-pragma solidity 0.6.2;
+pragma solidity ^0.6.2;
 
-import "./Roles.sol";
-import "./Ownable.sol";
+import './Roles.sol';
+import '@openzeppelin/contracts/access/Ownable.sol';
 
 contract AgentRole is Ownable {
     using Roles for Roles.Role;
@@ -35,7 +35,7 @@ contract AgentRole is Ownable {
     Roles.Role private _agents;
 
     modifier onlyAgent() {
-        require(isAgent(msg.sender), "AgentRole: caller does not have the Agent role");
+        require(isAgent(msg.sender), 'AgentRole: caller does not have the Agent role');
         _;
     }
 
